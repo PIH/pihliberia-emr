@@ -1,3 +1,10 @@
+<!--
+  labResults_v1.0.xml is a symlink to this file. This form is formVersion 1.0, and htmlformentryui views and
+  edits encounters with <form>_v<form version>.xml when that file exists. pihemr ships a different form with
+  the same form uuid and version as labResults_v1.0.xml; the symlink overrides it so that Liberia encounters
+  keep using this form. Needed until UHM-9703 (stop overriding pihemr forms) is implemented.
+  Before giving this form a new version, replace the symlink with a real copy of this file.
+-->
 <htmlform formUuid="4d778ef4-0620-11e5-a6c0-1697f925ec7b" formName="Lab results"
           formEncounterType="4d77916a-0620-11e5-a6c0-1697f925ec7b" formVersion="1.0">
 
