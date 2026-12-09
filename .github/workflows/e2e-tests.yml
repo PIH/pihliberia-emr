@@ -1,0 +1,39 @@
+name: E2E tests
+
+# The Playwright e2e tests of this repo (e2e/), run against a fresh instance of the published image (replaces smoke-tests.yml, the Selenium suite).
+#  - called by build-and-deploy-to-openmrs-jfrog.yml after every build: only the tests tagged @smoke
+#  - nightly, after the seed images are rebuilt (02:00 UTC): every test
+#  - by hand: every test, or the ones whose title matches "grep"
+
+on:
+  workflow_dispatch:
+    inputs:
+      grep:
+        description: Only run the tests whose title matches this regular expression (empty runs every test)
+        required: false
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      grep:
+        description: Only run the tests whose title matches this regular expression (empty runs every test)
+        required: false
+        type: string
+        default: '@smoke'
+  schedule:
+    - cron: '0 4 * * *'
+
+jobs:
+  jjd-ci:
+    if: github.repository_owner == 'PIH'
+    uses: PIH/openmrs-contrib-distro-tools/.github/workflows/execute-pihemr-e2e-tests.yml@main
+    with:
+      image_name: partnersinhealth/pihliberia-emr
+      instance_name: jjd-ci
+      pih_config: liberia,liberia-harper,liberia-harper-jjd-ci
+      seed_image_name: partnersinhealth/pihliberia-emr-seed-liberia
+      e2e_grep: ${{ inputs.grep }}
+      e2e_profile: ''
+      # the nightly run does not belong to a build
+      notify_ci_dashboard: ${{ github.event_name != 'schedule' }}
+    secrets: inherit
