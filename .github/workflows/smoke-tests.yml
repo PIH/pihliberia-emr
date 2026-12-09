@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         db_image_tag: ['5.6', '8.4']
-    uses: PIH/openmrs-contrib-distro-tools/.github/workflows/execute-pihemr-smoke-tests.yml@main
+    uses: PIH/openmrs-contrib-distro-tools/.github/workflows/execute-pihemr-smoke-tests.yml@UHM-3175
     with:
       image_name: partnersinhealth/pihliberia-emr
       instance_name: jjd-ci
@@ -19,6 +19,7 @@ jobs:
       seed_image_name: partnersinhealth/pihliberia-emr-seed-liberia
       suite: liberia
       db_image_tag: ${{ matrix.db_image_tag }}
+      tools_ref: UHM-3175
       # the dashboard tracks the production-like configuration
       notify_ci_dashboard: ${{ matrix.db_image_tag == '5.6' }}
     secrets: inherit
