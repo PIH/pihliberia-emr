@@ -20,7 +20,7 @@
         <contentVersion>${project.version}</contentVersion>
         <frontendGroup>org.pih.openmrs</frontendGroup>
         <frontendArtifact>openmrs-frontend-pihemr</frontendArtifact>
-        <frontendVersion>1.50.0-SNAPSHOT</frontendVersion>
+        <frontendVersion>1.51.0-SNAPSHOT</frontendVersion>
         <parentGroup>org.pih.openmrs</parentGroup>
         <parentArtifact>pihemr-distro</parentArtifact>
         <parentVersion>3.8.0-SNAPSHOT</parentVersion>
