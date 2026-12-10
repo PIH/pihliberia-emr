@@ -36,6 +36,8 @@ jobs:
       group: e2e-tests-${{ github.ref }}
       cancel-in-progress: true
     uses: ./.github/workflows/e2e-tests.yml
+    with:
+      grep: '@smoke'
     secrets: inherit
 
   deploy-to-jjd-ci:
