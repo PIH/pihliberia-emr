@@ -29,8 +29,12 @@ jobs:
     secrets: inherit
 
   # Runs next to the Selenium smoke tests until it has proven itself (see the migration plan); then it replaces them.
+  # Per-build run disabled until TRUNK-6919 (concurrent first requests for a module resource are served a truncated
+  # file) is fixed and released: it makes the first page loads of a freshly started instance fail intermittently.
+  # The nightly and manual runs of e2e-tests.yml are unaffected. Restore the original condition to re-enable:
+  #   if: github.repository_owner == 'PIH'
   e2e-tests:
-    if: github.repository_owner == 'PIH'
+    if: false
     needs: build-and-publish
     concurrency:
       group: e2e-tests-${{ github.ref }}
