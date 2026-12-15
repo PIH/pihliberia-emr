@@ -17,6 +17,9 @@ general_seizure_type varchar(500),
 disposition varchar(255),
 medications varchar(500),
 next_appointment date,
+seizures_since_last_visit varchar(255),
+seizure_count_past_month int,
+support_type varchar(500),
 index_asc int,
 index_desc int
 );
@@ -81,6 +84,30 @@ AND o.concept_id = concept_from_mapping('PIH','10634')
 AND o.voided =0
 );
 
+-- seizures since last visit (LIB-470)
+UPDATE epilepsy_export s INNER JOIN obs o
+ON o.encounter_id =s.encounter_id
+AND o.concept_id = concept_from_mapping('PIH','14680')
+AND o.voided =0
+SET seizures_since_last_visit= value_coded_name(o.obs_id,'en');
+
+-- number of seizures in the past month (LIB-470)
+UPDATE epilepsy_export s INNER JOIN obs o
+ON o.encounter_id =s.encounter_id
+AND o.concept_id = concept_from_mapping('PIH','Number of seizures in the past month')
+AND o.voided =0
+SET seizure_count_past_month= o.value_numeric;
+
+-- patient support type (LIB-470)
+UPDATE epilepsy_export s
+SET support_type =(
+SELECT group_concat(distinct value_coded_name(o.obs_id,'en') separator ' | ')
+FROM obs o
+WHERE o.encounter_id =s.encounter_id
+AND o.concept_id = concept_from_mapping('PIH','2156')
+AND o.voided =0
+);
+
 DROP TEMPORARY TABLE IF EXISTS temp_encounter_index_asc;
 CREATE TEMPORARY TABLE temp_encounter_index_asc
 (
@@ -138,6 +165,9 @@ encounter_provider AS provider_name,
 encounter_location,
 onset_date ,
 general_seizure_type,
+seizures_since_last_visit,
+seizure_count_past_month,
+support_type,
 medications,
 disposition,
 next_appointment AS next_appointment_date ,
